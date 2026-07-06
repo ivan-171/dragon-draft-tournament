@@ -513,6 +513,7 @@
       }
       .top-actions { width: 100%; justify-content: stretch; }
       .top-actions .btn { flex: 1; }
+      .desktop-sim { display: none; }
       .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .layout { grid-template-columns: 1fr; }
       .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -562,6 +563,7 @@
         <button class="btn primary" id="startBtn">Iniciar draft</button>
         <button class="btn" id="rerollBtn" disabled>Reroll 2</button>
         <button class="btn" id="undoBtn" disabled>Deshacer</button>
+        <button class="btn primary desktop-sim" id="simulateTopBtn" disabled>Simular torneo</button>
         <button class="btn danger" id="resetBtn">Reset</button>
       </div>
     </header>
@@ -1026,13 +1028,15 @@
       $("undoBtn").disabled = state.history.length === 0;
       $("dockUndoBtn").disabled = state.history.length === 0;
       $("simulateBtn").disabled = picked < 4;
+      $("simulateTopBtn").disabled = picked < 4;
+      $("simulateTopBtn").style.display = state.started ? "" : "none";
 
       if (!state.started) {
         $("draftTitle").textContent = "Draft cerrado";
         $("draftSubtitle").textContent = "Pulsa iniciar para abrir el primer sobre de luchadores.";
         $("roundChip").textContent = "Listo";
         $("statusStrip").innerHTML = `<span class="chip warn">Nuevo torneo</span><span class="chip">4 luchadores</span><span class="chip">Final por eliminatorias</span>`;
-        $("offers").innerHTML = `<div class="empty-state"><p class="note">Aqui apareceran 3 opciones por ronda. En movil, el boton de simular queda fijo abajo y solo se activa con el equipo completo.</p></div>`;
+        $("offers").innerHTML = `<div class="empty-state"><p class="note">Aqui apareceran 3 opciones por ronda. En PC el boton de simular queda arriba; en movil queda fijo abajo. Solo se activa con el equipo completo.</p></div>`;
         return;
       }
 
@@ -1164,6 +1168,7 @@
     $("undoBtn").addEventListener("click", undo);
     $("dockUndoBtn").addEventListener("click", undo);
     $("simulateBtn").addEventListener("click", simulateTournament);
+    $("simulateTopBtn").addEventListener("click", simulateTournament);
     $("againBtn").addEventListener("click", startDraft);
     $("shareBtn").addEventListener("click", shareResult);
     $("clearHallBtn").addEventListener("click", clearHall);
