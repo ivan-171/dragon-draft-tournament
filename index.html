@@ -658,55 +658,163 @@
       { id: "ki", name: "Especialista Ki", hint: "Remata con ataques especiales.", weights: { power: .95, ki: 1.35, tech: 1.08, guard: .86, speed: .95 } }
     ];
 
+    const rarityMeta = {
+      Comun: { cost: 2, weight: 54, color: "#a7b0bd" },
+      Notable: { cost: 3, weight: 26, color: "#5ee391" },
+      Raro: { cost: 4, weight: 13, color: "#45d6ff" },
+      Epico: { cost: 6, weight: 5.4, color: "#b780ff" },
+      Legendario: { cost: 8, weight: 1.35, color: "#ffd166" },
+      Mitico: { cost: 9, weight: .45, color: "#ff8a2a" },
+      Ultra: { cost: 10, weight: .12, color: "#ff5978" }
+    };
+
+    const roundLuck = [1, 1.08, 1.18, 1.32];
+
     const fighters = [
-      f("goku", "Goku", "Heroe", "Legendario", [98,96,90,84,91], ["saiyan","hero","mentor"], "#ffd166"),
-      f("vegeta", "Vegeta", "Antiheroe", "Legendario", [96,94,88,86,86], ["saiyan","pride","hero"], "#45d6ff"),
-      f("gohan", "Gohan", "Heroe", "Epico", [92,88,91,82,84], ["saiyan","scholar","hero"], "#b780ff"),
-      f("piccolo", "Piccolo", "Mentor", "Epico", [84,86,94,92,76], ["namek","mentor","hero"], "#5ee391"),
-      f("krillin", "Krillin", "Tecnico", "Raro", [72,82,88,74,83], ["earth","hero","tactic"], "#f7f7f7"),
-      f("trunks", "Trunks", "Espadachin", "Epico", [88,84,86,80,90], ["saiyan","future","hero"], "#b780ff"),
-      f("gotenks", "Gotenks", "Fusion", "Epico", [90,88,78,76,93], ["fusion","saiyan","chaos"], "#ffd166"),
-      f("android17", "Android 17", "Androide", "Epico", [86,90,88,90,89], ["android","hero","endless"], "#45d6ff"),
-      f("android18", "Android 18", "Androide", "Raro", [82,86,84,86,88], ["android","hero","endless"], "#ff8a2a"),
-      f("frieza", "Freezer", "Villano", "Legendario", [94,96,86,82,89], ["villain","emperor","cold"], "#d8c7ff"),
-      f("cell", "Cell", "Villano", "Legendario", [93,90,92,88,86], ["villain","android","perfect"], "#5ee391"),
-      f("majinbuu", "Majin Buu", "Caos", "Legendario", [95,90,74,98,72], ["villain","regen","chaos"], "#ff9bd3"),
-      f("broly", "Broly", "Berserker", "Mitico", [100,92,72,91,80], ["saiyan","berserker","movie"], "#5ee391"),
-      f("jiren", "Jiren", "Campeon", "Mitico", [99,88,93,96,82], ["pride","tournament","wall"], "#ff5978"),
-      f("hit", "Hit", "Asesino", "Epico", [84,82,98,78,96], ["tournament","tactic","time"], "#b780ff"),
-      f("beerus", "Beerus", "Dios", "Mitico", [99,98,91,86,93], ["god","chaos","mentor"], "#cbb6ff"),
-      f("whis", "Whis", "Angel", "Mitico", [88,95,100,92,99], ["god","mentor","time"], "#9ee8ff"),
-      f("yamcha", "Yamcha", "Valiente", "Comun", [60,66,72,62,76], ["earth","hero","tactic"], "#ffd166"),
-      f("tien", "Tenshinhan", "Tecnico", "Raro", [76,80,90,78,78], ["earth","tactic","hero"], "#f7f7f7"),
-      f("kefla", "Kefla", "Fusion", "Epico", [92,90,82,80,94], ["fusion","saiyan","tournament"], "#5ee391"),
-      f("roshi", "Maestro Roshi", "Maestro", "Raro", [70,82,92,70,74], ["earth","mentor","tactic"], "#ffd166"),
-      f("bardock", "Bardock", "Rebelde", "Raro", [84,78,80,80,84], ["saiyan","movie","pride"], "#5ee391"),
-      f("raditz", "Raditz", "Invasor", "Comun", [72,68,64,70,70], ["saiyan","villain"], "#7dd3fc"),
-      f("nappa", "Nappa", "Tanque", "Comun", [78,64,58,84,58], ["saiyan","villain","wall"], "#f5c16c")
+      f("goku_kid", "Goku nino", "DB clasico", "Notable", [58,62,70,56,77], ["goku","earth","hero","db","tactic"], "#ffd166"),
+      f("roshi", "Maestro Roshi", "Maestro", "Raro", [64,76,91,64,70], ["earth","mentor","tactic","db"], "#ffd166"),
+      f("krillin", "Krillin", "Tecnico", "Notable", [62,72,82,66,79], ["earth","hero","tactic","dbz"], "#f7f7f7"),
+      f("yamcha", "Yamcha", "Valiente", "Comun", [52,58,68,56,72], ["earth","hero","tactic","db"], "#ffd166"),
+      f("tien", "Tenshinhan", "Tecnico", "Notable", [66,72,86,70,74], ["earth","hero","tactic","db"], "#f7f7f7"),
+      f("chiaotzu", "Chaoz", "Control", "Comun", [44,62,72,52,58], ["earth","tactic","support","db"], "#f7f7f7"),
+      f("videl", "Videl", "Luchadora", "Comun", [45,42,66,52,69], ["earth","hero","support","buu"], "#b780ff"),
+      f("hercule", "Mr. Satan", "Showman", "Comun", [30,28,52,48,48], ["earth","support","luck","buu"], "#ffd166"),
+
+      f("raditz", "Raditz", "Invasor", "Comun", [66,62,58,64,65], ["saiyan","villain","dbz"], "#7dd3fc"),
+      f("nappa", "Nappa", "Tanque", "Comun", [76,60,52,82,50], ["saiyan","villain","wall","dbz"], "#f5c16c"),
+      f("vegeta_scouter", "Vegeta scouter", "Elite", "Raro", [84,82,76,76,78], ["vegeta","saiyan","villain","pride","dbz"], "#45d6ff"),
+      f("great_ape_vegeta", "Vegeta Ozaru", "Monstruo", "Epico", [96,78,58,98,45], ["vegeta","saiyan","giant","villain","dbz"], "#8f5f39"),
+      f("goku_early", "Goku Z inicio", "Heroe", "Raro", [78,82,84,72,84], ["goku","saiyan","hero","dbz"], "#ffd166"),
+      f("piccolo", "Piccolo", "Mentor", "Raro", [76,80,88,86,70], ["piccolo","namek","mentor","hero","dbz"], "#5ee391"),
+      f("nail", "Nail", "Guerrero Namek", "Comun", [68,72,72,76,66], ["namek","hero","wall","namek"], "#5ee391"),
+      f("zarbon", "Zarbon", "Elite Freezer", "Comun", [66,72,70,68,70], ["villain","freezer-force","namek"], "#5ee391"),
+      f("dodoria", "Dodoria", "Bruto", "Comun", [72,58,50,74,48], ["villain","freezer-force","wall","namek"], "#ff8a2a"),
+      f("ginyu", "Capitan Ginyu", "Capitan", "Notable", [74,72,82,70,72], ["villain","freezer-force","tactic","namek"], "#b780ff"),
+      f("recoome", "Recoome", "Tanque", "Comun", [74,62,58,80,54], ["villain","freezer-force","wall","namek"], "#ff8a2a"),
+      f("burter", "Burter", "Velocidad", "Comun", [62,64,66,58,86], ["villain","freezer-force","speed","namek"], "#45d6ff"),
+      f("jeice", "Jeice", "Ki", "Comun", [62,72,68,58,74], ["villain","freezer-force","ki","namek"], "#ff5978"),
+      f("guldo", "Guldo", "Tiempo", "Comun", [42,58,78,42,46], ["villain","freezer-force","time","namek"], "#5ee391"),
+      f("frieza_first", "Freezer 1a forma", "Emperador", "Raro", [82,88,82,76,76], ["frieza","villain","emperor","cold","namek"], "#d8c7ff"),
+      f("frieza_final", "Freezer final", "Emperador", "Legendario", [102,108,94,88,96], ["frieza","villain","emperor","cold","namek"], "#d8c7ff"),
+      f("goku_mid", "Goku Namek", "Heroe", "Epico", [92,96,92,82,92], ["goku","saiyan","hero","namek"], "#ffd166"),
+      f("goku_ssj_namek", "Goku SSJ Namek", "Leyenda", "Legendario", [108,110,98,88,102], ["goku","saiyan","super-saiyan","hero","namek"], "#ffd166"),
+
+      f("android19", "Androide 19", "Absorcion", "Comun", [66,70,62,74,54], ["android","villain","absorb","androids"], "#f7f7f7"),
+      f("dr_gero", "Dr. Gero", "Absorcion", "Comun", [62,72,76,66,58], ["android","villain","absorb","androids"], "#f7f7f7"),
+      f("android16", "Androide 16", "Guardian", "Raro", [86,78,72,96,62], ["android","hero","wall","androids"], "#5ee391"),
+      f("android17_z", "Androide 17 Z", "Androide", "Raro", [82,84,84,84,86], ["android","endless","villain","androids"], "#45d6ff"),
+      f("android18_z", "Androide 18 Z", "Androide", "Raro", [80,82,82,82,86], ["android","endless","villain","androids"], "#ff8a2a"),
+      f("trunks_sword", "Trunks espada", "Futuro", "Epico", [92,86,88,78,90], ["trunks","saiyan","future","hero","androids"], "#b780ff"),
+      f("vegeta_ssj", "Vegeta SSJ", "Principe", "Epico", [94,92,84,82,86], ["vegeta","saiyan","super-saiyan","hero","pride","androids"], "#45d6ff"),
+      f("super_vegeta", "Super Vegeta", "Orgullo", "Legendario", [106,98,82,88,80], ["vegeta","saiyan","super-saiyan","hero","pride","cell"], "#45d6ff"),
+      f("cell_first", "Cell imperfecto", "Bioandroide", "Raro", [86,84,86,82,78], ["cell","android","villain","absorb","cell"], "#5ee391"),
+      f("cell_second", "Cell semi-perfecto", "Bioandroide", "Epico", [94,90,88,88,78], ["cell","android","villain","absorb","cell"], "#5ee391"),
+      f("cell_perfect", "Cell perfecto", "Perfecto", "Legendario", [108,104,104,96,96], ["cell","android","villain","perfect","cell"], "#5ee391"),
+      f("gohan_teen", "Gohan joven", "Prodigio", "Epico", [88,88,92,78,84], ["gohan","saiyan","hero","scholar","cell"], "#b780ff"),
+      f("gohan_ssj2", "Gohan SSJ2 joven", "Despertar", "Legendario", [112,106,104,86,98], ["gohan","saiyan","super-saiyan","hero","cell"], "#ffd166"),
+
+      f("great_saiyaman", "Great Saiyaman", "Heroe local", "Comun", [64,66,78,66,76], ["gohan","earth","hero","support","buu"], "#5ee391"),
+      f("gohan_adult", "Gohan adulto", "Heroe", "Raro", [78,80,84,74,78], ["gohan","saiyan","hero","scholar","buu"], "#b780ff"),
+      f("ultimate_gohan", "Gohan definitivo", "Potencial", "Legendario", [106,102,108,92,94], ["gohan","saiyan","hero","buu"], "#f7f7f7"),
+      f("majin_vegeta", "Majin Vegeta", "Sacrificio", "Legendario", [108,104,86,88,88], ["vegeta","saiyan","super-saiyan","hero","pride","buu"], "#45d6ff"),
+      f("goten", "Goten", "Nino Saiyan", "Notable", [68,70,66,58,80], ["goten","saiyan","hero","buu"], "#ffd166"),
+      f("trunks_kid", "Trunks nino", "Nino Saiyan", "Notable", [70,68,68,60,78], ["trunks","saiyan","hero","buu"], "#b780ff"),
+      f("gotenks", "Gotenks", "Fusion", "Epico", [92,90,78,76,96], ["gotenks","fusion","saiyan","chaos","buu"], "#ffd166"),
+      f("gotenks_ssj3", "Gotenks SSJ3", "Fusion caos", "Legendario", [106,104,78,78,108], ["gotenks","fusion","saiyan","super-saiyan","chaos","buu"], "#ffd166"),
+      f("fat_buu", "Majin Buu gordo", "Regeneracion", "Epico", [92,88,70,106,60], ["buu","villain","regen","chaos","buu"], "#ff9bd3"),
+      f("super_buu", "Super Buu", "Depredador", "Legendario", [108,102,88,104,82], ["buu","villain","regen","absorb","buu"], "#ff9bd3"),
+      f("kid_buu", "Kid Buu", "Caos puro", "Mitico", [112,108,74,104,100], ["buu","villain","regen","chaos","buu"], "#ff9bd3"),
+      f("vegito", "Vegetto", "Fusion Potara", "Mitico", [116,112,108,96,104], ["vegito","fusion","saiyan","goku","vegeta","hero","buu"], "#ffd166"),
+      f("vegito_blue", "Vegetto Blue", "Fusion divina", "Ultra", [126,126,118,104,116], ["vegito","fusion","saiyan","god","goku","vegeta","hero","super"], "#45d6ff"),
+
+      f("beerus", "Beerus", "Dios destruccion", "Mitico", [120,122,112,100,112], ["god","destroyer","mentor","super"], "#cbb6ff"),
+      f("whis", "Whis", "Angel", "Ultra", [112,128,132,116,126], ["god","angel","mentor","time","super"], "#9ee8ff"),
+      f("goku_super", "Goku Super", "Heroe", "Epico", [96,98,94,84,96], ["goku","saiyan","hero","super"], "#ffd166"),
+      f("goku_ssg", "Goku God", "Ki divino", "Legendario", [110,116,104,92,108], ["goku","saiyan","god","hero","super"], "#ff5978"),
+      f("goku_blue", "Goku Blue", "Ki divino", "Mitico", [118,122,108,96,114], ["goku","saiyan","god","hero","super"], "#45d6ff"),
+      f("goku_ui_sign", "Goku UI senal", "Instinto", "Mitico", [112,118,120,92,126], ["goku","saiyan","god","hero","ultra-instinct","super"], "#f7f7f7"),
+      f("goku_ui", "Goku Ultra Instinto", "Instinto", "Ultra", [126,126,132,104,134], ["goku","saiyan","god","hero","ultra-instinct","super"], "#f7f7f7"),
+      f("vegeta_super", "Vegeta Super", "Principe", "Epico", [98,96,90,88,90], ["vegeta","saiyan","hero","pride","super"], "#45d6ff"),
+      f("vegeta_ssg", "Vegeta God", "Ki divino", "Legendario", [112,112,100,96,104], ["vegeta","saiyan","god","hero","pride","super"], "#ff5978"),
+      f("vegeta_blue", "Vegeta Blue", "Ki divino", "Mitico", [120,118,104,100,108], ["vegeta","saiyan","god","hero","pride","super"], "#45d6ff"),
+      f("golden_frieza", "Golden Freezer", "Emperador dorado", "Mitico", [118,124,104,92,114], ["frieza","villain","emperor","god","cold","super"], "#ffd166"),
+      f("hit", "Hit", "Asesino", "Epico", [84,86,116,78,114], ["hit","tournament","tactic","time","super"], "#b780ff"),
+      f("cabba", "Cabba", "Saiyan U6", "Notable", [72,74,78,66,80], ["saiyan","hero","tournament","super"], "#ffd166"),
+      f("caulifla", "Caulifla", "Saiyan U6", "Raro", [82,78,78,68,88], ["saiyan","hero","tournament","super"], "#ffd166"),
+      f("kale", "Kale berserker", "Saiyan U6", "Epico", [102,88,68,92,76], ["saiyan","berserker","hero","tournament","super"], "#5ee391"),
+      f("kefla", "Kefla", "Fusion U6", "Legendario", [110,108,92,86,112], ["kefla","fusion","saiyan","hero","tournament","super"], "#5ee391"),
+      f("jiren", "Jiren", "Muro gris", "Mitico", [122,112,112,120,96], ["jiren","pride","tournament","wall","super"], "#ff5978"),
+      f("jiren_full", "Jiren Full Power", "Campeon", "Ultra", [132,120,116,126,104], ["jiren","pride","tournament","wall","super"], "#ff5978"),
+      f("toppo", "Toppo", "Justiciero", "Epico", [98,96,88,100,76], ["pride","tournament","hero","wall","super"], "#ff8a2a"),
+      f("toppo_god", "Toppo Dios Destruccion", "Destructor", "Legendario", [114,116,92,112,78], ["god","destroyer","pride","tournament","super"], "#ff8a2a"),
+      f("dyspo", "Dyspo", "Velocidad luz", "Raro", [78,74,82,68,108], ["pride","speed","tournament","super"], "#ff5978"),
+      f("goku_black", "Goku Black", "Falso dios", "Legendario", [108,110,102,86,102], ["goku","villain","god","future","super"], "#ff9bd3"),
+      f("rose", "Goku Black Rose", "Falso dios", "Mitico", [116,120,108,90,110], ["goku","villain","god","future","super"], "#ff9bd3"),
+      f("zamasu", "Zamasu", "Kaioshin", "Epico", [86,94,104,88,84], ["god","villain","regen","future","super"], "#5ee391"),
+      f("fused_zamasu", "Zamasu fusionado", "Fusion divina", "Mitico", [118,122,110,108,90], ["fusion","god","villain","regen","future","super"], "#cbb6ff"),
+
+      f("broly_z", "Broly Z", "Legendario", "Mitico", [124,112,76,112,88], ["broly","saiyan","berserker","movie","villain"], "#5ee391"),
+      f("broly_super", "Broly Super", "Berserker", "Mitico", [122,112,80,110,94], ["broly","saiyan","berserker","movie","super"], "#5ee391"),
+      f("broly_full", "Broly Full Power", "Leyenda verde", "Ultra", [134,124,82,124,102], ["broly","saiyan","berserker","movie","super"], "#5ee391"),
+      f("gogeta_super", "Gogeta Super", "Fusion", "Mitico", [118,116,112,98,114], ["gogeta","fusion","saiyan","goku","vegeta","hero","movie","super"], "#ffd166"),
+      f("gogeta_blue", "Gogeta Blue", "Fusion divina", "Ultra", [130,128,120,106,122], ["gogeta","fusion","saiyan","god","goku","vegeta","hero","movie","super"], "#45d6ff"),
+      f("gohan_beast", "Gohan Beast", "Bestia", "Ultra", [128,124,118,104,114], ["gohan","saiyan","hero","super-hero","super"], "#f7f7f7"),
+      f("piccolo_orange", "Orange Piccolo", "Namek naranja", "Mitico", [116,108,104,126,82], ["piccolo","namek","hero","wall","super-hero","super"], "#ff8a2a"),
+      f("gamma1", "Gamma 1", "Heroe androide", "Raro", [84,86,88,82,88], ["android","hero","super-hero","super"], "#ff5978"),
+      f("gamma2", "Gamma 2", "Heroe androide", "Raro", [86,84,84,78,94], ["android","hero","super-hero","super"], "#45d6ff"),
+      f("cell_max", "Cell Max", "Kaiju", "Mitico", [126,110,70,132,62], ["cell","android","giant","villain","super-hero","super"], "#ff5978"),
+
+      f("goku_gt", "Goku GT", "GT", "Raro", [82,84,84,76,88], ["goku","saiyan","hero","gt"], "#ffd166"),
+      f("goku_gt_ssj3", "Goku GT SSJ3", "GT", "Epico", [100,98,86,82,96], ["goku","saiyan","super-saiyan","hero","gt"], "#ffd166"),
+      f("goku_ssj4", "Goku SSJ4", "Mono rojo", "Mitico", [120,116,106,104,112], ["goku","saiyan","super-saiyan","hero","gt"], "#ff5978"),
+      f("vegeta_ssj4", "Vegeta SSJ4", "Principe GT", "Mitico", [118,114,104,106,106], ["vegeta","saiyan","super-saiyan","hero","pride","gt"], "#45d6ff"),
+      f("gogeta_ssj4", "Gogeta SSJ4", "Fusion GT", "Ultra", [132,126,116,112,124], ["gogeta","fusion","saiyan","goku","vegeta","hero","gt"], "#ff5978"),
+      f("pan_gt", "Pan GT", "Nietisima", "Comun", [56,58,68,54,80], ["saiyan","hero","gt","support"], "#ff8a2a"),
+      f("uub", "Uub", "Reencarnacion", "Raro", [82,84,84,78,84], ["hero","tournament","gt"], "#f7f7f7"),
+      f("majuub", "Majuub", "Fusion humana", "Epico", [94,96,90,88,92], ["fusion","hero","gt"], "#f7f7f7"),
+      f("baby_vegeta", "Baby Vegeta", "Parasito", "Legendario", [108,106,94,98,92], ["vegeta","villain","gt","absorb"], "#d8c7ff"),
+      f("omega_shenron", "Omega Shenron", "Dragon oscuro", "Mitico", [122,118,102,118,92], ["dragon","villain","gt","shadow"], "#f7f7f7"),
+      f("janemba", "Janemba", "Demonio", "Legendario", [108,108,92,96,104], ["villain","movie","chaos"], "#ff5978"),
+      f("cooler_final", "Cooler final", "Emperador", "Legendario", [110,108,92,102,90], ["villain","emperor","cold","movie"], "#b780ff"),
+      f("bardock", "Bardock", "Rebelde", "Raro", [82,76,78,78,82], ["saiyan","hero","movie","pride"], "#5ee391"),
+      f("turles", "Turles", "Saiyan oscuro", "Raro", [82,78,76,78,78], ["saiyan","villain","movie"], "#5ee391"),
+      f("tapion", "Tapion", "Heroe espada", "Raro", [74,82,90,76,82], ["hero","movie","tactic"], "#b780ff"),
+      f("shallot", "Shallot", "Legends", "Epico", [92,88,82,84,90], ["saiyan","hero","game"], "#ffd166"),
+      f("goku_mini", "Goku Mini", "Daima", "Notable", [68,72,78,60,86], ["goku","saiyan","hero","daima"], "#ffd166"),
+      f("vegeta_mini", "Vegeta Mini", "Daima", "Notable", [70,70,76,64,82], ["vegeta","saiyan","hero","pride","daima"], "#45d6ff"),
+      f("glorio", "Glorio", "Daima", "Raro", [78,82,84,72,86], ["hero","daima","tactic"], "#45d6ff"),
+      f("majin_kuu", "Majin Kuu", "Daima", "Epico", [92,90,84,92,78], ["buu","villain","regen","daima"], "#ff9bd3")
     ];
 
     const synergies = [
-      s(["goku","vegeta"], "Rivalidad eterna", 34, "Suben cuando se pican."),
-      s(["gohan","piccolo"], "Maestro y discipulo", 26, "Defensa y tecnica muy limpias."),
-      s(["android17","android18"], "Energia infinita", 28, "No se cansan en rondas largas."),
-      s(["trunks","gotenks"], "Nueva generacion", 20, "Velocidad y caos controlado."),
-      s(["frieza","cell"], "Villanos perfectos", 24, "Da miedo en eliminatorias."),
-      s(["beerus","whis"], "Dios y angel", 32, "Control total del combate."),
-      s(["hit","jiren"], "Universo 6 vs 11", 22, "Ritmo de torneo altisimo."),
-      s(["krillin","tien"], "Humanos clutch", 18, "Rinden mas de lo esperado."),
-      s(["goku","gohan"], "Sangre Saiyan", 22, "Pico de poder en la final."),
-      s(["broly","bardock"], "Furia legendaria", 20, "Mucho dano bruto."),
-      s(["kefla","gotenks"], "Doble fusion", 24, "Ataques imprevisibles."),
-      s(["roshi","goku"], "Escuela tortuga", 18, "Bonus de experiencia.")
+      s(["tag:goku","tag:vegeta"], "Rivalidad eterna", 78, "Goku y Vegeta empujan el techo del equipo."),
+      s(["tag:goku","tag:gohan"], "Sangre Saiyan", 56, "Pico de poder cuando la run se pone seria."),
+      s(["tag:gohan","tag:piccolo"], "Maestro y discipulo", 54, "Defensa y tecnica muy limpias."),
+      s(["android17_z","android18_z"], "Gemelos infinitos", 62, "Energia estable en rondas largas."),
+      s(["tag:goten","tag:trunks"], "Nueva generacion", 38, "Velocidad y caos controlado."),
+      s(["tag:frieza","tag:cell"], "Villanos perfectos", 58, "Da miedo en eliminatorias."),
+      s(["beerus","whis"], "Dios y angel", 86, "Control total del combate."),
+      s(["hit","tag:jiren"], "Ritmo de torneo", 50, "Suben en brackets largos."),
+      s(["tag:broly","bardock"], "Furia Saiyan", 48, "Mucho dano bruto."),
+      s(["tag:gogeta","tag:vegito"], "Doble fusion imposible", 92, "Si sale, huele a run historica."),
+      s(["tag:kefla","gotenks_ssj3"], "Fusion desatada", 62, "Ataques imprevisibles."),
+      s(["goku_ssj4","vegeta_ssj4"], "Monos rojos", 76, "GT empieza a parecer posible."),
+      s(["gogeta_blue","broly_full"], "Pelicula rota", 88, "La pelea de Broly se rompe a tu favor."),
+      s(["gohan_beast","piccolo_orange"], "Super Hero", 82, "El final moderno entra en juego."),
+      s(["tag:goku","roshi"], "Escuela tortuga", 34, "La base sigue importando.")
     ];
 
-    const opponents = [
-      { name: "Dojo Red Ribbon", power: 330, style: "androides y trampas tacticas" },
-      { name: "Elite Saiyan", power: 365, style: "golpes pesados desde el inicio" },
-      { name: "Imperio Galactico", power: 390, style: "ki frio y control de ritmo" },
-      { name: "Universo Rival", power: 420, style: "peleadores de torneo muy pulidos" },
-      { name: "Campeones del Caos", power: 450, style: "picos absurdos de poder" },
-      { name: "Guardianes Divinos", power: 485, style: "tecnica casi perfecta" }
+    const sagaGauntlet = [
+      { name: "Budokai clasico", boss: "Piccolo Daimaoh", gate: 1180, style: "tecnica vieja escuela y trampas de torneo" },
+      { name: "Invasion Saiyan", boss: "Vegeta scouter y Nappa", gate: 1460, style: "brutalidad saiyan temprana" },
+      { name: "Namek", boss: "Freezer final", gate: 1760, style: "ki imperial y presion constante" },
+      { name: "Androides", boss: "17, 18 y Cell imperfecto", gate: 2050, style: "energia infinita y absorcion" },
+      { name: "Cell Games", boss: "Cell perfecto", gate: 2320, style: "tecnica perfecta y castigo al error" },
+      { name: "Majin Buu", boss: "Kid Buu", gate: 2620, style: "regeneracion y caos puro" },
+      { name: "GT oscuro", boss: "Baby, Super 17 y Omega Shenron", gate: 2940, style: "sagas raras con picos muy altos" },
+      { name: "Dioses de Super", boss: "Beerus y Golden Freezer", gate: 3260, style: "ki divino y transformaciones modernas" },
+      { name: "Torneo del Poder", boss: "Jiren Full Power", gate: 3580, style: "compos de universos rivales" },
+      { name: "Limit Break", boss: "Todos los Saiyans chetados", gate: 3920, style: "fusiones, UI, SSJ4 y bestias a la vez" }
     ];
 
     const state = {
@@ -724,7 +832,8 @@
     const $ = id => document.getElementById(id);
 
     function f(id, name, role, rarity, values, tags, color) {
-      return { id, name, role, rarity, stats: { power: values[0], ki: values[1], tech: values[2], guard: values[3], speed: values[4] }, tags, color };
+      const meta = rarityMeta[rarity] || rarityMeta.Comun;
+      return { id, name, role, rarity, cost: meta.cost, stats: { power: values[0], ki: values[1], tech: values[2], guard: values[3], speed: values[4] }, tags, color };
     }
 
     function s(pair, name, bonus, desc) {
@@ -750,6 +859,16 @@
         out.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
       }
       return out;
+    }
+
+    function weightedChoice(items) {
+      const total = items.reduce((sum, item) => sum + item.weight, 0);
+      let roll = Math.random() * total;
+      for (const item of items) {
+        roll -= item.weight;
+        if (roll <= 0) return item;
+      }
+      return items[items.length - 1];
     }
 
     function startDraft() {
@@ -782,11 +901,26 @@
     function newOffers() {
       const unavailable = new Set([...state.used, ...teamList().map(fighter => fighter.id)]);
       const pool = fighters.filter(fighter => !unavailable.has(fighter.id));
-      const weights = pool.flatMap(fighter => {
-        const rarityWeight = fighter.rarity === "Mitico" ? 1 : fighter.rarity === "Legendario" ? 2 : fighter.rarity === "Epico" ? 3 : fighter.rarity === "Raro" ? 4 : 5;
-        return Array.from({ length: rarityWeight }, () => fighter);
-      });
-      state.offers = randomPick(weights, 7).filter((fighter, index, arr) => arr.findIndex(x => x.id === fighter.id) === index).slice(0, 3);
+      const roundBoost = roundLuck[Math.min(state.round - 1, roundLuck.length - 1)] || 1;
+      const byRarity = Object.keys(rarityMeta).map(rarity => {
+        const tierPool = pool.filter(fighter => fighter.rarity === rarity);
+        const base = rarityMeta[rarity].weight;
+        const rareBoost = rarityMeta[rarity].cost >= 6 ? roundBoost : 1;
+        return { rarity, pool: tierPool, weight: tierPool.length ? base * rareBoost : 0 };
+      }).filter(item => item.weight > 0);
+      const offers = [];
+      const seen = new Set();
+      let guard = 0;
+      while (offers.length < 4 && guard < 80 && seen.size < pool.length) {
+        guard += 1;
+        const tier = weightedChoice(byRarity);
+        const candidates = tier.pool.filter(fighter => !seen.has(fighter.id));
+        if (!candidates.length) continue;
+        const fighter = candidates[Math.floor(Math.random() * candidates.length)];
+        seen.add(fighter.id);
+        offers.push(fighter);
+      }
+      state.offers = offers;
     }
 
     function rerollOffers() {
@@ -870,7 +1004,8 @@
 
     function activeSynergies() {
       const ids = new Set(teamList().map(fighter => fighter.id));
-      return synergies.filter(combo => combo.pair.every(id => ids.has(id)));
+      const tags = new Set(teamList().flatMap(fighter => fighter.tags));
+      return synergies.filter(combo => combo.pair.every(key => key.startsWith("tag:") ? tags.has(key.slice(4)) : ids.has(key)));
     }
 
     function tagBonus() {
@@ -879,9 +1014,14 @@
       let bonus = 0;
       const notes = [];
       Object.entries(counts).forEach(([tag, count]) => {
-        if (count >= 3) {
-          bonus += 16;
-          notes.push({ name: tagLabel(tag), desc: "Tres luchadores comparten estilo.", bonus: 16 });
+        const valuable = ["saiyan","god","fusion","android","villain","hero","tournament","gt","super","movie","regen","pride"];
+        if (count >= 3 && valuable.includes(tag)) {
+          const tagScore = tag === "saiyan" || tag === "god" || tag === "fusion" ? 48 : 32;
+          bonus += tagScore;
+          notes.push({ name: tagLabel(tag), desc: "Tres luchadores comparten estilo.", bonus: tagScore });
+        } else if (count >= 2 && (tag === "fusion" || tag === "god")) {
+          bonus += 26;
+          notes.push({ name: tagLabel(tag), desc: "Doble nucleo premium.", bonus: 26 });
         }
       });
       return { bonus, notes };
@@ -896,7 +1036,13 @@
         android: "Circuito androide",
         tournament: "Especialistas de torneo",
         tactic: "Plan tactico",
-        god: "Presencia divina"
+        god: "Presencia divina",
+        fusion: "Nucleo de fusiones",
+        gt: "Ruta GT",
+        super: "Ruta Super",
+        movie: "Equipo de peliculas",
+        regen: "Regeneracion",
+        pride: "Orgullo Saiyan"
       };
       return labels[tag] || "Estilo " + tag;
     }
@@ -906,8 +1052,20 @@
       const combos = activeSynergies();
       const comboBonus = combos.reduce((sum, combo) => sum + combo.bonus, 0);
       const tag = tagBonus();
-      const balance = teamList().length === 4 ? Math.max(0, 24 - Math.round(roleSpreadPenalty())) : 0;
-      return { base, combos, comboBonus, tag, balance, total: base + comboBonus + tag.bonus + balance };
+      const costBonus = teamList().reduce((sum, fighter) => sum + fighter.cost * 24, 0);
+      const balance = teamList().length === 4 ? Math.max(0, 70 - Math.round(roleSpreadPenalty() * 3)) : 0;
+      const glassPenalty = teamList().length === 4 ? glassCannonPenalty() : 0;
+      return { base, combos, comboBonus, tag, balance, costBonus, glassPenalty, total: base + comboBonus + tag.bonus + balance + costBonus - glassPenalty };
+    }
+
+    function projectedCeiling(score) {
+      const cleared = sagaGauntlet.filter(stage => score >= stage.gate).length;
+      if (cleared <= 1) return "energia local";
+      if (cleared <= 3) return "energia de saga Z";
+      if (cleared <= 5) return "energia monstruosa";
+      if (cleared <= 7) return "energia de otro canon";
+      if (cleared <= 8) return "energia divina";
+      return "energia imposible";
     }
 
     function roleSpreadPenalty() {
@@ -917,24 +1075,36 @@
       return (Math.max(...sums) - Math.min(...sums)) / 8;
     }
 
+    function glassCannonPenalty() {
+      const team = teamList();
+      const avgGuard = team.reduce((sum, fighter) => sum + fighter.stats.guard, 0) / team.length;
+      const avgTech = team.reduce((sum, fighter) => sum + fighter.stats.tech, 0) / team.length;
+      return avgGuard < 78 && avgTech < 82 ? 90 : avgGuard < 72 ? 120 : 0;
+    }
+
     function simulateTournament() {
       if (teamList().length < 4) return;
       state.history.push(snapshot());
-      const score = scoreBreakdown().total;
-      const rounds = ["Cuartos", "Semifinal", "Final", "Campeon absoluto"];
-      const selectedOpponents = randomPick(opponents, 4).sort((a, b) => a.power - b.power);
+      const breakdown = scoreBreakdown();
+      const score = breakdown.total;
       let wins = 0;
-      const log = selectedOpponents.map((opponent, index) => {
-        const variance = Math.round((Math.random() - .5) * 48);
-        const clutch = index === 2 && activeSynergies().length ? 12 : 0;
-        const playerScore = score + variance + clutch - index * 10;
-        const enemyScore = opponent.power + Math.round(Math.random() * 30);
-        const won = playerScore >= enemyScore && wins === index;
-        if (won) wins += 1;
-        return { round: rounds[index], opponent, playerScore, enemyScore, won };
-      });
+      let revealed = [];
+      const log = [];
+      for (let index = 0; index < sagaGauntlet.length; index++) {
+        const stage = sagaGauntlet[index];
+        const momentum = wins * 18 + breakdown.combos.length * 9;
+        const fatigue = index * 28;
+        const variance = Math.round((Math.random() - .5) * 52);
+        const playerScore = score + momentum + variance - fatigue;
+        const enemyScore = stage.gate + Math.round(Math.random() * 34);
+        const won = playerScore >= enemyScore;
+        revealed.push(stage.name);
+        log.push({ stage, playerScore, enemyScore, won });
+        if (!won) break;
+        wins += 1;
+      }
       const mvp = pickMvp();
-      state.result = { score, wins, log, mvp, combos: activeSynergies() };
+      state.result = { score, wins, log, mvp, combos: activeSynergies(), revealed, ceiling: sagaGauntlet[Math.max(0, wins - 1)]?.name || "Sin clasificar" };
       saveHall(state.result);
       render();
       setTimeout(() => $("resultPanel").scrollIntoView({ block: "start" }), 40);
@@ -952,6 +1122,7 @@
         date: new Date().toLocaleDateString("es-ES"),
         wins: result.wins,
         score: result.score,
+        ceiling: result.ceiling,
         team: teamNames
       };
       const hall = loadHall();
@@ -976,7 +1147,7 @@
 
     async function shareResult() {
       if (!state.result) return;
-      const text = `Dragon Draft Tournament: ${state.result.wins}/4 victorias, poder ${state.result.score}. Equipo: ${teamList().map(f => f.name).join(", ")}.`;
+      const text = `Dragon Draft Tournament: llegue a ${state.result.ceiling}, ${state.result.wins}/${sagaGauntlet.length} sagas superadas, poder ${state.result.score}. Equipo: ${teamList().map(f => f.name).join(", ")}.`;
       if (navigator.share) {
         try { await navigator.share({ title: "Dragon Draft Tournament", text }); return; } catch {}
       }
@@ -1035,8 +1206,8 @@
         $("draftTitle").textContent = "Draft cerrado";
         $("draftSubtitle").textContent = "Pulsa iniciar para abrir el primer sobre de luchadores.";
         $("roundChip").textContent = "Listo";
-        $("statusStrip").innerHTML = `<span class="chip warn">Nuevo torneo</span><span class="chip">4 luchadores</span><span class="chip">Final por eliminatorias</span>`;
-        $("offers").innerHTML = `<div class="empty-state"><p class="note">Aqui apareceran 3 opciones por ronda. En PC el boton de simular queda arriba; en movil queda fijo abajo. Solo se activa con el equipo completo.</p></div>`;
+        $("statusStrip").innerHTML = `<span class="chip warn">Nuevo torneo</span><span class="chip">${fighters.length} luchadores</span><span class="chip">Sagas ocultas</span>`;
+        $("offers").innerHTML = `<div class="empty-state"><p class="note">Aqui apareceran 4 cartas por ronda. Las rarezas altas pesan mucho menos, pero cambian por completo hasta donde puede llegar tu equipo.</p></div>`;
         return;
       }
 
@@ -1044,8 +1215,9 @@
         $("draftTitle").textContent = "Equipo completo";
         $("draftSubtitle").textContent = "Ya puedes simular el torneo sin bajar hasta el final.";
         $("roundChip").textContent = "4/4";
-        $("statusStrip").innerHTML = `<span class="chip good">Listo para simular</span><span class="chip">${scoreBreakdown().total} poder total</span><span class="chip">${activeSynergies().length} combos</span>`;
-        $("offers").innerHTML = `<div class="empty-state"><p class="note">Draft terminado. Ajusta con deshacer si quieres cambiar la ultima eleccion, o pulsa simular.</p></div>`;
+        const ceiling = projectedCeiling(scoreBreakdown().total);
+        $("statusStrip").innerHTML = `<span class="chip good">Listo para simular</span><span class="chip">${scoreBreakdown().total} poder total</span><span class="chip">${activeSynergies().length} combos</span><span class="chip">Scouter: ${ceiling}</span>`;
+        $("offers").innerHTML = `<div class="empty-state"><p class="note">Draft terminado. El scouter solo estima la saga visible: si pasas, el juego revelara la siguiente.</p></div>`;
         return;
       }
 
@@ -1056,6 +1228,7 @@
         <span class="chip warn">${emptySlots().length} huecos</span>
         <span class="chip">Destino: ${slots.find(slot => slot.id === state.selectedSlot)?.name || "auto"}</span>
         <span class="chip">Rerolls: ${state.rerolls}</span>
+        <span class="chip">${fighters.length - state.used.size - picked} en pool</span>
       `;
       $("offers").innerHTML = state.offers.map(cardTemplate).join("");
       document.querySelectorAll("[data-fighter]").forEach(btn => btn.addEventListener("click", () => pickFighter(btn.dataset.fighter)));
@@ -1070,7 +1243,7 @@
               <h3>${fighter.name}</h3>
               <p>${fighter.role}</p>
             </div>
-            <span class="rarity">${fighter.rarity}</span>
+            <span class="rarity" style="color:${rarityMeta[fighter.rarity].color};border-color:${rarityMeta[fighter.rarity].color}66;background:${rarityMeta[fighter.rarity].color}1f">${fighter.rarity} - C${fighter.cost}</span>
           </div>
           <div class="bars">
             ${statBar("PWR", fighter.stats.power)}
@@ -1112,14 +1285,14 @@
       }
       const result = state.result;
       $("resultPanel").classList.add("show");
-      const title = result.wins === 4 ? "Campeones del torneo" : result.wins >= 2 ? "Buen torneo, falta remate" : "El torneo fue demasiado duro";
+      const title = result.wins >= sagaGauntlet.length ? "Rompiste el multiverso" : result.wins >= 7 ? "Run absurda, casi divina" : result.wins >= 4 ? "Buen techo de saga" : result.wins >= 2 ? "Run decente, falta rareza" : "El torneo fue demasiado duro";
       $("resultTitle").textContent = title;
-      $("resultSubtitle").textContent = `Balance ${result.wins}/4 - Poder ${result.score} - MVP ${result.mvp.fighter.name} como ${result.mvp.slot.name}.`;
+      $("resultSubtitle").textContent = `${result.wins}/${sagaGauntlet.length} sagas superadas - Techo: ${result.ceiling} - Poder ${result.score} - MVP ${result.mvp.fighter.name} como ${result.mvp.slot.name}.`;
       $("fightLog").innerHTML = result.log.map(fight => `
         <div class="fight">
           <div>
-            <b>${fight.round} vs ${fight.opponent.name}</b>
-            <span>${fight.opponent.style} - ${fight.playerScore} - ${fight.enemyScore}</span>
+            <b>${fight.stage.name} vs ${fight.stage.boss}</b>
+            <span>${fight.stage.style} - ${fight.playerScore} - ${fight.enemyScore}</span>
           </div>
           <div class="${fight.won ? "win" : "loss"}">${fight.won ? "WIN" : "LOSS"}</div>
         </div>
@@ -1131,7 +1304,7 @@
       $("hallList").innerHTML = hall.length ? hall.map((entry, index) => `
         <div class="hall-item">
           <b>#${index + 1}</b>
-          <div><b>${entry.wins}/4 victorias - ${entry.score}</b><small>${entry.team}</small></div>
+          <div><b>${entry.wins}/${sagaGauntlet.length} sagas - ${entry.score}</b><small>${entry.ceiling || "Sin techo"} - ${entry.team}</small></div>
           <small>${entry.date}</small>
         </div>
       `).join("") : `<p class="note">Tus mejores torneos se guardan aqui en este navegador.</p>`;
@@ -1142,9 +1315,9 @@
       const picked = teamList().length;
       const hall = loadHall();
       $("teamPower").textContent = score.total;
-      $("synergyPower").textContent = score.comboBonus + score.tag.bonus + score.balance;
+      $("synergyPower").textContent = score.comboBonus + score.tag.bonus + score.balance + score.costBonus - score.glassPenalty;
       $("draftStep").textContent = `${picked}/4`;
-      $("bestRun").textContent = hall[0] ? `${hall[0].wins}/4` : "-";
+      $("bestRun").textContent = hall[0] ? `${hall[0].wins}/${sagaGauntlet.length}` : "-";
     }
 
     function renderDock() {
@@ -1158,7 +1331,7 @@
         $("dockText").textContent = "Elige carta para este hueco.";
       } else {
         $("dockTitle").textContent = "Equipo completo";
-        $("dockText").textContent = `${scoreBreakdown().total} poder. Simula cuando quieras.`;
+        $("dockText").textContent = `${scoreBreakdown().total} poder. ${projectedCeiling(scoreBreakdown().total)} visible.`;
       }
     }
 
