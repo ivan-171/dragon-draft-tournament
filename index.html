@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Dragon Draft Tournament</title>
+  <title>Dragon Draft Tournament · Scouter 1.1</title>
   <style>
     :root {
       --bg: #090b11;
@@ -547,7 +547,87 @@
       .chip { font-size: .72rem; padding-inline: 7px; }
       .dock-actions .btn.primary { width: 112px; padding: 0 8px; }
     }
-  </style>
+  
+/* Interfaz 1.1: scouter tactical terminal. Comparison as a roster, not stacked cards. */
+:root{color-scheme:dark;--bg:#19191f;--panel:#24242b;--panel-2:#2c2c34;--line:#52515a;--text:#f6f4f2;--muted:#c4c2ca;--orange:#d5e38d;--gold:#d5e38d;--cyan:#ccd2e4;--green:#bde2ad;--red:#ffb3a7;--purple:#d4bde7;--shadow:none;--radius:2px}
+html{scroll-behavior:auto}
+body{background:#101014;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:0}
+.app{background:#19191f;max-width:1180px;min-height:100vh;padding:18px 24px 38px}
+.topbar{background:#dedde2;color:#202024;margin:0 -24px 0;padding:14px 24px;gap:12px;border-bottom:5px solid #b2c86b;position:relative;overflow:hidden}
+.topbar:before{content:'';pointer-events:none;position:absolute;right:0;inset-block:0;width:42%;background:repeating-linear-gradient(0deg,transparent 0 9px,#36364613 9px 10px),repeating-linear-gradient(90deg,transparent 0 9px,#36364613 9px 10px);mask-image:linear-gradient(90deg,transparent,#000)}
+.brand,.top-actions{z-index:1;position:relative}
+.brand{gap:10px}.mark{background:#25252d;color:#d5e38d;font-weight:750;border-radius:0;border:0;clip-path:polygon(0 0,80% 0,100% 20%,100% 100%,20% 100%,0 80%);width:45px;height:45px;box-shadow:none;font-family:ui-monospace,monospace;font-size:22px;position:relative}
+.mark:after{content:'';position:absolute;inset:5px;border:1px solid #798456;border-radius:50%}
+h1{font-size:clamp(22px,2.8vw,34px);letter-spacing:-1.1px;color:#26262c;font-weight:800;line-height:1.05}
+.topbar .subtitle{color:#56545c;font-size:12px;line-height:1.32;margin-top:4px}
+.btn{border:1px solid #64636e;background:transparent;color:#f4f2f3;border-radius:2px;font-size:13px;font-weight:650;padding:0 12px;min-height:42px}
+.btn:hover{background:#35353f}.btn.primary{background:#d5e38d;border:1px solid #d5e38d;color:#242823;box-shadow:none}.btn.primary:hover{background:#e3ef9f}
+.topbar .btn{background:transparent;border-color:#75747d;color:#28282d}.topbar .btn:hover{background:#cbc9d0}.topbar .btn.primary{background:#272731;border-color:#272731;color:#eff1db}
+.btn.danger,.topbar .btn.danger{background:transparent;border-color:#87736f;color:inherit}
+button:focus-visible,.slot:focus-visible{outline:2px solid #d5e38d;outline-offset:2px}
+.summary{gap:0;margin:0 0 12px;border-bottom:2px solid #686670;grid-template-columns:repeat(4,minmax(0,1fr))}
+.metric{background:#24242b;border:0;border-right:1px solid #56555e;border-radius:0;padding:10px 12px;text-align:center}.metric:last-child{border-right:0}
+.metric b{font:700 25px/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:#e1eaa5;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.metric span{text-transform:none;letter-spacing:0;font-size:11px;color:#c4c2ca;margin-top:5px}
+.layout{grid-template-columns:minmax(230px,275px) minmax(0,1fr);gap:21px}
+.panel{background:none;border:0;border-top:2px solid #686670;border-radius:0;box-shadow:none;overflow:visible;min-width:0}
+.panel-head{padding:9px 0 7px;border-bottom:1px solid #52515a;gap:7px}.panel-head h2{font-size:18px;font-weight:700;letter-spacing:-.5px}.panel-body{padding:8px 0}
+.subtitle{font-size:12px;color:#c4c2ca;margin-top:3px}
+.team-grid{gap:0}
+.slot{background:none;border:0;border-bottom:1px solid #52515a;border-radius:0;min-height:75px;padding:8px 3px;grid-template-columns:35px minmax(0,1fr);gap:8px}
+.slot.selected{background:#32362d;border:0;border-bottom:2px solid #d5e38d;box-shadow:inset 3px 0 #d5e38d}
+.slot small{color:#d5e38d;font-weight:650;letter-spacing:0;text-transform:none;font-size:11px}.slot h3{font-size:14px;margin:2px 0 3px;overflow-wrap:anywhere}.slot p{font-size:11px;color:#c4c2ca;line-height:1.3}
+.avatar{border:0;border-radius:0;width:35px;height:35px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);box-shadow:none;color:#151519;font-size:14px;font-weight:750}
+.avatar.empty{border:1px solid #777680;background:#33333d;clip-path:none;color:#d5e38d;font-size:20px}
+.draft-panel{gap:11px}
+.status-strip{gap:4px 12px}.chip,.chip.good,.chip.warn{color:#c4c2ca;background:none;border:0;border-radius:0;font-size:11px;padding:3px 0;min-height:0;font-weight:600}
+.chip.good,.chip.warn{color:#d5e38d}
+.offers{grid-template-columns:1fr;gap:0;margin-top:6px!important}
+.fighter-card{background:transparent;color:#f6f4f2;border:0;border-bottom:1px solid #595861;border-radius:0;box-shadow:none;padding:9px 8px;display:grid;grid-template-columns:minmax(168px,.9fr) minmax(180px,1.1fr) minmax(88px,.55fr);gap:10px;align-items:center;min-height:94px}
+.fighter-card:first-child{border-top:1px solid #595861}.fighter-card:hover{background:#31313b;border-color:#9eac75}.fighter-card:active{background:#383c2e;box-shadow:inset 3px 0 #d5e38d}
+.fighter-top{display:grid;grid-template-columns:38px minmax(0,1fr);gap:5px 8px;align-items:center}
+.fighter-card .avatar{width:38px;height:38px}.fighter-name h3{font-size:15px;line-height:1.08;overflow-wrap:anywhere;color:#f6f4f2}.fighter-name p{font-size:11px;color:#c4c2ca;margin-top:3px}
+.rarity{grid-column:1/-1;justify-self:start;padding:2px 5px;border:0!important;border-radius:0;font-size:10px;font-weight:650;text-transform:none}
+.bars{gap:4px}.bar{grid-template-columns:30px minmax(0,1fr) 26px;gap:4px;font:11px/1.05 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d6d3da}.bar span:last-child{text-align:right}
+.track{height:5px;background:#46464e;border-radius:0}.fill{background:#c8d98a;border-radius:0}.bar:nth-child(2) .fill{background:#b8c0dc}.bar:nth-child(3) .fill{background:#d4bde7}.bar:nth-child(4) .fill{background:#dfd5bc}.bar:nth-child(5) .fill{background:#e8b394}
+.tags{margin:0;gap:4px;align-content:center}.tag{background:none;border:0;border-radius:0;padding:0;color:#c7c4cd;font-size:10px;font-weight:500}.tag+.tag:before{content:'· ';color:#94919a}
+.note{color:#c4c2ca;font-size:12px;line-height:1.4}
+.synergy-list,.log-list,.hall-list{gap:0}
+.synergy,.fight,.hall-item{border:0;border-bottom:1px solid #52515a;border-radius:0;padding:9px 0;background:none;color:#f6f4f2}
+.synergy span,.fight span,.hall-item small{color:#c4c2ca}
+.badge{border-radius:0;color:#d5e38d;background:#383d2e}
+.result{margin-top:7px}
+.result-hero{border:0;border-left:4px solid #d5e38d;border-radius:0;background:#dedde2;color:#24242b;padding:15px}
+.result-hero h2{font-size:clamp(23px,3vw,35px);letter-spacing:-.8px;font-weight:800}
+.result-hero p{color:#4c4a54;font-size:13px}
+.win{color:#bde2ad}.loss{color:#ffb3a7}
+.footer-grid{gap:17px;margin-top:2px}
+.empty-state{min-height:100px;border:0;border-left:3px solid #798456;border-radius:0;background:#24242b;padding:13px;text-align:left;grid-column:1/-1}
+.mobile-dock{background:#dedde2;border-top:3px solid #b2c86b;backdrop-filter:none;padding:6px 9px calc(6px + var(--safe-bottom));gap:5px}
+.dock-info{color:#57555d;font-size:11px;min-width:0}.dock-info b{color:#24242b;font-size:13px}.dock-info span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mobile-dock .btn{color:#29292e;border-color:#75747d;min-height:40px}.mobile-dock .btn.primary{background:#29292e;border-color:#29292e;color:#f1f3db}
+@media(max-width:1080px){.fighter-card{grid-template-columns:minmax(135px,.85fr) minmax(125px,1.15fr);gap:6px 10px}.tags{grid-column:1/-1;gap:3px 6px}}
+@media(max-width:860px){
+ body{padding-bottom:calc(68px + var(--safe-bottom));background:#19191f}.app{padding:0 10px 20px}
+ .topbar{margin:0 -10px;padding:9px 10px 8px;gap:7px;border-bottom-width:3px}.brand{gap:7px}
+ .mark{width:35px;height:35px;font-size:17px}.topbar h1{font-size:23px;letter-spacing:-.7px}.topbar .subtitle{font-size:11px}
+ .top-actions .btn{font-size:12px;min-height:38px;padding:0 8px}.top-actions #undoBtn{display:none}
+ .summary{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:8px}.metric{padding:7px 4px}.metric b{font-size:19px}.metric span{font-size:9px;line-height:1.1}
+ .layout{grid-template-columns:1fr;gap:11px}.panel-head{padding:6px 0}.panel-head h2{font-size:17px}.panel-body{padding:6px 0}
+ .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}.slot{grid-template-columns:25px minmax(0,1fr);min-height:52px;gap:5px;padding:5px 3px;align-content:center}
+ .slot .avatar{width:25px;height:25px;font-size:11px}.slot small{font-size:11px}.slot h3{font-size:12px;line-height:1.12}.slot p{font-size:10px;line-height:1.15}
+ .slot:has(.avatar.empty) h3{display:none}.slot:has(.avatar.empty):not(.selected) p{display:none}
+ .fighter-card{grid-template-columns:minmax(105px,.9fr) minmax(110px,1.1fr);gap:4px 8px;padding:6px 3px;min-height:98px}
+ .fighter-top{grid-template-columns:29px minmax(0,1fr);gap:4px;align-items:start}.fighter-card .avatar{width:29px;height:29px;font-size:11px}
+ .fighter-name h3{font-size:13px;line-height:1.06}.fighter-name p{font-size:10px;line-height:1.1}
+ .rarity{font-size:9px;padding:2px 4px}.tag{font-size:10px}.bar{font-size:10px;grid-template-columns:26px minmax(0,1fr) 20px;gap:3px}
+ .chip{font-size:10px;padding:2px 0}.status-strip{gap:3px 8px}.footer-grid{grid-template-columns:1fr;gap:8px}
+ .dock-actions{gap:4px}.dock-actions .btn.primary{width:80px;padding:0 5px;font-size:12px}.dock-actions #rerollBtn{padding:0 6px;font-size:11px;min-width:58px}
+ #dockUndoBtn{font-size:0;width:37px;padding:0}#dockUndoBtn:before{content:'↶';font-size:22px}
+ .result-hero{padding:11px}.result-hero p{font-size:12px}
+}
+@media(min-width:700px) and (max-width:860px){.team-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.offers{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}}
+</style>
 </head>
 <body>
   <main class="app">
@@ -1348,5 +1428,9 @@
 
     render();
   </script>
+<script>
+// Presentation only; move the original control, retaining its listener.
+(()=>{const mq=matchMedia('(max-width:860px)'),r=document.getElementById('rerollBtn'),desktop=document.querySelector('.top-actions'),dock=document.querySelector('.dock-actions');function placeControl(){if(mq.matches)dock.insertBefore(r,dock.firstChild);else desktop.insertBefore(r,document.getElementById('undoBtn'));}mq.addEventListener('change',placeControl);placeControl();})();
+</script>
 </body>
 </html>
